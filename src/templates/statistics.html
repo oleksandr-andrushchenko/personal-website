@@ -1,13 +1,13 @@
 {% if block.cover_image.active %}
     <style>
-        .bg-img-stat::before {
+        #{{ block.id }}.bg-img-stat::before {
             background-image: url('/{{ block.cover_image.filename }}');
             background-position: {{ block.cover_image.position_x | default('center') }} {{ block.cover_image.position_y | default('center') }};
         }
     </style>
 {% endif %}
 
-<div class="text-bg-light py-4 d-print-none {{ ("bg-img bg-img-stat bg-img-" ~ block.cover_image.bg_color | default("light")) if block.cover_image.active else '' }}">
+<div id="{{ block.id }}" class="text-bg-light py-4 d-print-none {{ ("bg-img bg-img-stat bg-img-" ~ block.cover_image.bg_color | default("light")) if block.cover_image.active else '' }}">
     <div class="container">
         <div class="
             row row-cols-2 text-{{ block.text_color if block.text_color else "body" }}
