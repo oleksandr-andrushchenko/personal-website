@@ -2,15 +2,22 @@
 
 <div class="container" id="{{ block.id }}">
     <h2 class="
+        {% if block.heading_description %}
+            mb-1
+        {% else %}
         mb-2
         mb-sm-2
         mb-md-2
         mb-lg-2
         mb-xl-3
         mb-xxl-3
+        {% endif %}
     ">
         {{ block.header }} &mdash; {{ items_active | length }}
     </h2>
+    {% if block.heading_description %}
+        <p class="small text-secondary">{{ block.heading_description }}</p>
+    {% endif %}
 
     <div class="masonry-preview" data-masonry-preview>
         <div id="grid-{{ block.id }}" tabindex="-1" class="

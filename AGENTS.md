@@ -83,3 +83,9 @@
   repository's test commands or worktree tooling as if they existed here.
 - Record useful, durable repository conventions and build/deployment requirements
   in this file when new work reveals them.
+
+## Site content configuration
+
+- Configure user-facing text and per-section settings in `src/data.json`, not
+  as hardcoded values or fallback text in Jinja templates. Optional configured
+  text should be omitted from the rendered output when absent or empty.

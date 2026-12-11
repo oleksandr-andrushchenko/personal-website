@@ -1,14 +1,21 @@
 <div class="container d-print-none" id="{{ block.id }}">
     <h2 class="
+        {% if block.heading_description %}
+            mb-1
+        {% else %}
         mb-2
         mb-sm-2
         mb-md-2
         mb-lg-2
         mb-xl-3
         mb-xxl-3
+        {% endif %}
     ">
         {{ block.header }}
     </h2>
+    {% if block.heading_description %}
+        <p class="small text-secondary">{{ block.heading_description }}</p>
+    {% endif %}
     <div class="row row-cols-1 row-cols-md-2">
         <div class="col">
             <form class="row row-cols-1 g-3" id="contact-form" novalidate
