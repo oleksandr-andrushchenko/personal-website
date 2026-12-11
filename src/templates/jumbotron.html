@@ -85,27 +85,19 @@
                             {% endif %}
                         </div>
 
-                        {% set social_items = contacts.socials | selectattr('active') | list %}
-                        {% if social_items %}
-                            <div>
-                                {% for social in social_items %}
-                                    <a href="{{ social.url }}"
-                                       class="link-{{ block.text_color if block.text_color else 'primary' }} me-2 d-print-none"
-                                       target="_blank" rel="noopener noreferrer"
-                                    >{% if social.icon %}<i class="bi bi-{{ social.icon }} fs-2"></i>{% else %}
-                                        {{ social.label }}{% endif %}</a>
-                                    <span class="d-none d-print-block"
-                                    >{% if social.icon %}<i class="bi bi-{{ social.icon }}"></i>{% else %}
-                                        {{ social.label }}{% endif %} {{ social.url }}</span>
-                                {% endfor %}
-                            </div>
-                        {% endif %}
-
                         <div class="
                             mt-2 d-flex gap-1 align-items-center justify-content-center d-print-none
                             {{ "justify-content-md-start" if block.avatar_image.active else "" }}
                             {{ "justify-content-lg-start" if block.avatar_image.active else "justify-content-lg-start" }}
                         ">
+                            {% if profiles and profiles.page_active and profiles.href %}
+                                <a href="{{ profiles.href }}"
+                                   class="btn btn-outline-{{ block.text_color if block.text_color else 'primary' }}">
+                                    <i class="bi bi-person-plus"></i>
+                                    {{ profiles.header }}
+                                </a>
+                            {% endif %}
+
                             {% if block.cv.active %}
                                 <a href="/{{ block.cv.filename }}"
                                    class="btn btn-{{ block.text_color if block.text_color else 'primary' }}"
