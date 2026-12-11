@@ -3,7 +3,7 @@
         <a class="d-print-none" href="{{ item.url }}" target="_blank" rel="noopener noreferrer">
     {% endif %}
 
-<img src="/{{ item.image_filename }}" class="card-img-top{% if not item.url %} d-print-none{% endif %}"
+<img src="/{{ item.image_filename }}" class="card-img-top p-3 pb-0{% if not item.url %} d-print-none{% endif %}"
      alt="{{ item.header }}"/>
 
 {% if item.url %}
